@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RJ Devs – Android games, learning apps and tools from Surat</title>
+<meta name="claude:search" content="Portfolio website for RJ Devs, a small Android app studio in Surat, India. Lists three Google Play apps: ArrowMind Puzzle, CodeLevelUp quiz app and SensiGod GFX & Tool. Light and dark themes, with a tappable arrow puzzle in the header. Also known as a indie game studio portfolio or app developer landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1F8;--surface:#FFFFFF;--ink:#101A3A;--muted:#4A5578;--line:#C9D2E6;
+  --accent:#2B50FF;--on-accent:#FFFFFF;--mint:#0B8F6E;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1428;--surface:#161E3A;--ink:#E8ECFA;--muted:#9AA6CC;--line:#27325A;--accent:#8BA0FF;--on-accent:#0E1428;--mint:#3DD6AC}
+}
+:root[data-theme="dark"]{--bg:#0E1428;--surface:#161E3A;--ink:#E8ECFA;--muted:#9AA6CC;--line:#27325A;--accent:#8BA0FF;--on-accent:#0E1428;--mint:#3DD6AC}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 22px var(--display);text-decoration:none;letter-spacing:-.02em}
+nav a.link{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a.link:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:36px 0 72px}
+h1{font:800 clamp(38px,6vw,68px)/1.02 var(--display);letter-spacing:-.035em;margin:0 0 20px}
+.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-left:8px}
+.play{text-align:center}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:14px;max-width:380px;margin:0 auto}
+.cell{aspect-ratio:1;border:0;border-radius:12px;background:var(--bg);color:var(--accent);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .4s}
+.cell svg{width:58%;height:58%}
+.cell:hover{background:var(--line)}
+.cell.gone{transform:translate(var(--dx),var(--dy));opacity:0;pointer-events:none}
+.hint{margin:14px 0 0;color:var(--muted);font-size:15px;min-height:1.6em}
+.hint button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+section{padding:64px 0;border-top:1.5px solid var(--line)}
+h2{font:700 clamp(28px,4vw,40px)/1.1 var(--display);letter-spacing:-.025em;margin:0 0 28px}
+.feature{display:grid;grid-template-columns:auto 1fr;gap:28px;background:var(--accent);color:var(--on-accent);border-radius:26px;padding:34px}
+.icon{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font:800 44px var(--display);background:var(--on-accent);color:var(--accent)}
+.feature h3{font:800 32px/1.1 var(--display);margin:0 0 6px;letter-spacing:-.02em}
+.meta{font-size:15px;opacity:.85;margin:0 0 14px}
+.feature p{margin:0 0 18px;max-width:38em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{border:1.5px solid currentColor;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:500}
+.links a{margin-right:18px;font-weight:600}
+.row{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:28px 0;border-bottom:1.5px solid var(--line)}
+.row .icon{width:72px;height:72px;border-radius:18px;font-size:30px;background:var(--surface);border:1.5px solid var(--line)}
+.row h3{font:700 24px/1.15 var(--display);margin:0 0 4px}
+.row .meta{color:var(--muted);opacity:1}
+.row p{margin:0 0 12px;max-width:42em}
+.row .chips li{color:var(--muted);border-color:var(--line)}
+.row .links a{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two p{margin:0 0 14px;color:var(--muted)}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:12px 0;border-bottom:1.5px solid var(--line)}
+.facts b{display:block;font:700 20px var(--display)}
+.facts span{color:var(--muted);font-size:15px}
+.mail{font:700 clamp(22px,4vw,36px) var(--display);letter-spacing:-.02em;color:var(--accent);word-break:break-all}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}
+@media (max-width:760px){
+  .hero,.two{grid-template-columns:1fr;gap:32px}
+  .feature{grid-template-columns:1fr;padding:26px}
+  nav a.link{margin-left:14px}
+  .btn.ghost{margin:10px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">RJ Devs</a>
+    <div><a class="link" href="#apps">Apps</a><a class="link" href="#about">About</a><a class="link" href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <h1>Small apps, built carefully, in Surat.</h1>
+      <p class="lead">RJ Devs makes Android puzzle games, learning apps and gaming tools. No sign-ups, light installs, and clear privacy policies.</p>
+      <a class="btn" href="https://play.google.com/store/apps/developer?id=RJ+Devs">See us on Google Play</a>
+      <a class="btn ghost" href="#apps">Browse the apps</a>
+    </div>
+    <div class="play">
+      <div class="board" id="board" role="group" aria-label="Tap an arrow to slide it off the board"></div>
+      <p class="hint" id="hint">Tap an arrow to slide it out.</p>
+    </div>
+  </header>
+
+  <section id="apps">
+    <h2>Our apps</h2>
+
+    <article class="feature">
+      <div class="icon" aria-hidden="true">&rarr;</div>
+      <div>
+        <h3>ArrowMind Puzzle</h3>
+        <p class="meta">Puzzle game &middot; Rated 3+ &middot; Contains ads</p>
+        <p>Tap tangled, bent arrows to slide them off the grid. Plan the escape order, use portals, break blockers and avoid black holes across hundreds of handcrafted levels.</p>
+        <ul class="chips"><li>Hundreds of levels</li><li>Hints and tracers</li><li>Haptic feedback</li></ul>
+        <div class="links">
+          <a href="https://play.google.com/store/apps/details?id=com.brain.tap.arrowmind">Get it on Google Play</a>
+          <a href="https://arrowmindpuzzle.netlify.app/">Website</a>
+          <a href="https://sites.google.com/view/arrowmind-puzzle/home">Privacy policy</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="icon" aria-hidden="true" style="color:var(--mint)">&lt;/&gt;</div>
+      <div>
+        <h3>CodeLevelUp: Quiz App</h3>
+        <p class="meta">Education &middot; Rated 3+ &middot; Works offline</p>
+        <p>Level-by-level quizzes for students and beginners. Score well to unlock the next level, and replay any level to improve.</p>
+        <ul class="chips"><li>Python</li><li>Java</li><li>Android</li><li>C and C++</li><li>HTML, CSS, JavaScript</li><li>Maths and GK</li></ul>
+        <div class="links">
+          <a href="https://play.google.com/store/apps/details?id=com.codelevelup.aiquiz.programming">Get it on Google Play</a>
+          <a href="https://sites.google.com/view/codelevelup/home">Privacy policy</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="row" style="border-bottom:0">
+      <div class="icon" aria-hidden="true">&#9881;</div>
+      <div>
+        <h3>SensiGod GFX &amp; Tool</h3>
+        <p class="meta">Tools &middot; Rated 3+ &middot; 500+ downloads &middot; Contains ads</p>
+        <p>A guide to graphics, sensitivity and control settings for mobile games. It only suggests settings you apply yourself; it never changes a game or your system.</p>
+        <ul class="chips"><li>General, Red Dot and Scope sensitivity</li><li>Aim and layout tips</li><li>Device info</li></ul>
+        <div class="links">
+          <a href="https://play.google.com/store/apps/details?id=com.sensigod.gfxtool">Get it on Google Play</a>
+          <a href="https://sensigodtool.blogspot.com/2026/01/home.html">Website</a>
+          <a href="https://sites.google.com/view/sensigod-gfx-tools/home">Privacy policy</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="about">
+    <div class="two">
+      <div>
+        <h2>About the studio</h2>
+        <p>RJ Devs is an independent Android studio based in Surat, Gujarat. We build apps that are simple to pick up: puzzles that reward thinking, quizzes that help people learn, and tools that stay out of the way.</p>
+        <p>Every app is rated 3+, and we publish a privacy policy for each one.</p>
+      </div>
+      <ul class="facts">
+        <li><b>3 apps on Google Play</b><span>A game, a learning app and a utility</span></li>
+        <li><b>Surat, India</b><span>Gujarat</span></li>
+        <li><b>Android</b><span>Built for all devices</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Say hello</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Support, feedback or a project idea: write to us.</p>
+    <a class="mail" href="mailto:bingearn101@gmail.com">bingearn101@gmail.com</a>
+  </section>
+
+  <footer>&copy; 2026 RJ Devs. Google Play is a trademark of Google LLC.</footer>
+</div>
+
+<script>
+(function(){
+  var board=document.getElementById('board'),hint=document.getElementById('hint');
+  var dirs=[{n:'right',a:0,x:1,y:0},{n:'down',a:90,x:0,y:1},{n:'left',a:180,x:-1,y:0},{n:'up',a:270,x:0,y:-1}];
+  var left=0;
+  function build(){
+    board.innerHTML='';left=25;
+    hint.textContent='Tap an arrow to slide it out.';
+    for(var i=0;i<25;i++){
+      var d=dirs[Math.floor(Math.random()*4)];
+      var b=document.createElement('button');
+      b.className='cell';b.type='button';
+      b.setAttribute('aria-label','Slide arrow '+d.n);
+      b.style.setProperty('--dx',(d.x*420)+'%');
+      b.style.setProperty('--dy',(d.y*420)+'%');
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate('+d.a+'deg)" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+      b.addEventListener('click',function(){
+        if(this.classList.contains('gone'))return;
+        this.classList.add('gone');left--;
+        if(left===0){
+          hint.innerHTML='Cleared. <a href="https://play.google.com/store/apps/details?id=com.brain.tap.arrowmind">Play the real thing</a> or <button type="button" id="again">go again</button>.';
+          document.getElementById('again').addEventListener('click',build);
+        }
+      });
+      board.appendChild(b);
+    }
+  }
+  build();
+})();
+</script>
+</body>
+</html>
